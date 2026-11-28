@@ -1,0 +1,105 @@
+{
+  "source_file": "raw_0005KidneyProd_0005KidneyProd_upload_smpn0k3TlNrU5rmSzfAK.nii",
+  "native_shape_ijk": [
+    512,
+    512,
+    352
+  ],
+  "voxel_spacing_mm": [
+    0.7871090173721313,
+    0.7871090173721313,
+    1.25
+  ],
+  "fov_mm": [
+    402.99981689453125,
+    402.99981689453125,
+    440.0
+  ],
+  "axcodes": [
+    "L",
+    "P",
+    "S"
+  ],
+  "affine": [
+    [
+      -0.7871090173721313,
+      0.0,
+      0.0,
+      206.0
+    ],
+    [
+      0.0,
+      -0.7871090173721313,
+      0.0,
+      199.10000610351562
+    ],
+    [
+      0.0,
+      0.0,
+      1.25,
+      -421.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "hu_min": -3024,
+  "hu_max": 3071,
+  "orientation_notes": {
+    "axial": "row=j (0=Anterior at top), col=i (0=Patient Right at left, 511=Patient Left at right)",
+    "coronal": "row=351-k (Superior at top), col=i (0=Patient Right at left, 511=Patient Left at right)",
+    "sagittal": "row=351-k (Superior at top), col=j (0=Anterior at left, 511=Posterior at right)"
+  },
+  "default_tier": "fast_256",
+  "tiers": {
+    "fast_256": {
+      "id": "fast_256",
+      "label": "Fast Preview (256x256x352)",
+      "url": "/data/ct_volume_256.bin.gz",
+      "encoding": "int16_byte_shuffle",
+      "shape_kji": [
+        352,
+        256,
+        256
+      ],
+      "shape_ijk": [
+        256,
+        256,
+        352
+      ],
+      "scale_xy": 2,
+      "scale_z": 1,
+      "compressed_bytes": 17824983,
+      "raw_bytes": 46137344
+    },
+    "native_512": {
+      "id": "native_512",
+      "label": "Native Full-Res (512x512x352)",
+      "url": "/data/ct_volume_512.bin.gz",
+      "encoding": "int16_byte_shuffle",
+      "shape_kji": [
+        352,
+        512,
+        512
+      ],
+      "shape_ijk": [
+        512,
+        512,
+        352
+      ],
+      "scale_xy": 1,
+      "scale_z": 1,
+      "compressed_bytes": 66677509,
+      "raw_bytes": 184549376,
+      "chunks": [
+        "/data/ct_volume_512.bin.gz.part0",
+        "/data/ct_volume_512.bin.gz.part1",
+        "/data/ct_volume_512.bin.gz.part2",
+        "/data/ct_volume_512.bin.gz.part3"
+      ]
+    }
+  }
+}
