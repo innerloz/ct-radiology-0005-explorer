@@ -11,12 +11,12 @@
     "provenance": {
       "original_prompt": "swarm Take a look at the most recent .nii file in the downloads folder, which should be a CT scan, and do a very detailed radiology assessment of this CT scan in as much detail as possible, covering all aspects of the scan and all aspects of the anatomy. For each finding, make sure you give some justification, also some references, and screenshots for explaining the finding in more detail and backing it with evidence. Once you have done this very detailed analysis and report, I want you to make the report, but also then I want you to create a new quick website that is interactive and lets me explore the scan and the report in a more easy and user-friendly way. So I want both a report and a user-friendly website that's an interactive way you can explore the scan and the top findings and all of the findings, also even if the minor ones. And also I want a short executive summary. So lots of things there to do, but make sure you really do think hard and do an expert radiology assessment of the CT scan that is evidence-backed.",
       "orchestration_mode": "5-Specialist Multi-Agent Swarm + Lead Coordinator Audit",
-      "methodology_summary": "Executed autonomously from the single user prompt above using four parallel domain-specialist radiology agents plus a dedicated interactive PACS web architect, followed by an independent slice-by-slice coordinator audit (including 3D radial Hounsfield profiling of REN-01, cross-domain plaque reconciliation between REN-03 & ABD-03, venous anatomy verification, and end-to-end live browser QA) producing 23 harmonized findings, 22 annotated multiplanar figures, and 55 verified PubMed/DOI references.",
+      "methodology_summary": "Executed from the original user prompt using four parallel domain-specialist radiology agents plus a dedicated interactive PACS web architect, followed by an independent slice-by-slice coordinator audit and targeted 1-slice narrow-window left-kidney forensic re-audit (which unmasked the subtle exophytic cT1a left renal cortical mass REN-05, quantified 3D radial HU profiles for REN-01 & REN-05, reconciled REN-03/ABD-03 plaques, and verified venous anatomy) producing 24 harmonized findings, 23 annotated multiplanar figures, and 58 verified PubMed/DOI references.",
       "swarm_agents": [
         {
           "name": "renal-urinary",
           "role": "Renal & Urologic Specialist",
-          "scope": "Kidneys, Bosniak I cyst, nephroptosis, renal vessels, adrenals & nodes (k=0\u2013125)"
+          "scope": "Kidneys, cT1a L renal mass (R.E.N.A.L. 6x), R Bosniak I cyst, nephroptosis & vessels (k=0\u2013125)"
         },
         {
           "name": "abdomen-gi",
@@ -80,19 +80,26 @@
     "disclaimer": "This evidence-backed radiological assessment is generated from raw NIfTI volumetric CT data without access to patient clinical history, demographics, prior imaging, or laboratory results. It is intended for educational, analytical, and decision-support exploration and does not replace formal clinical interpretation by a licensed physician reviewing full DICOM studies and clinical context."
   },
   "executive_summary": {
-    "headline": "No acute life-threatening pathology, solid renal neoplasm, pulmonary embolism, aortic aneurysm, pulmonary nodules, or osseous metastases identified; however, three clinically actionable preventive domains require attention: probable trabecular osteoporosis coexisting with rigid thoracic DISH, diffuse subclinical coronary and aortic atherosclerosis, and severe right nephroptosis with inferior FOV truncation.",
+    "headline": "MAJOR FINDING: Exophytic 18.1 \u00d7 16.2 \u00d7 12.6 mm solid cortical mass in the lateral mid-to-upper pole of the left kidney (cT1a cN0 cM0, R.E.N.A.L. 6x Low Complexity; 101.9 HU solid core vs 136\u2013143 HU normal cortex, refuting dromedary hump) requiring multiphasic renal MRI/CT and urologic oncology consultation; staging across chest, abdomen, and skeleton is negative for metastatic disease, while actionable coexisting findings include probable trabecular osteoporosis with thoracic DISH, subclinical two-vessel coronary/aortic atherosclerosis, and severe right nephroptosis.",
     "overall_impression": [
-      "1. METABOLIC BONE & RIGID THORACIC SPINE (ACTIONABLE SYNERGY): Opportunistic mid-L1 vertebral trabecular attenuation measures 92.7 \u00b1 26.9 HU (~82\u201395 HU unenhanced-equivalent after ~+11 HU arterial contrast bias; Pickhardt \u2264110 HU >90% specificity osteoporosis screen positive) coexisting with classic right anterolateral Thoracic DISH spanning 6 contiguous levels (T7\u2013T12, peak 11.3 mm; Resnick criteria met). No prevalent vertebral compression fractures (C7\u2013L4 all Genant Grade 0) and no DISH chalk-stick fracture, but combined low BMD + ankylosed thoracic lever arm elevates future fracture risk from minor falls. Recommend formal DXA prioritizing hip and distal radius (avoiding lumbar DISH/sclerosis artifact) and metabolic bone workup.",
-      "2. SYSTEMIC SUBCLINICAL ATHEROSCLEROSIS (NORMAL AORTIC CALIBER): Two-vessel coronary artery calcification involving proximal-to-mid LAD (peak 1365 HU, 102 mm\u00b3) and distal RCA (peak 839 HU; SCCT/STR mild-to-moderate), diffuse multilevel thoracic and abdominal aortic calcified atherosclerosis (peaks 1509\u20131682 HU) with completely normal aortic diameters throughout (no aneurysm/dissection), mild calcific aortic valve sclerosis (745 HU), focal celiac ostial plaque (963 HU) with mild (~41.5%) median arcuate ligament indentation, tortuous calcified non-aneurysmal splenic artery (peak 1247 HU), and mild (<30%) left renal artery ostial plaque (1359 HU). Recommend cardiovascular risk-factor optimization.",
-      "3. RENAL & UROLOGIC ASSESSMENT (NO SOLID RENAL MASS): Severe supine right nephroptosis (upper pole 51.2 mm below left kidney, descending past L4\u2013L5 aortic bifurcation into right iliac fossa with elongated orthotopic L2 right renal artery and orthotopic T12\u2013L1 right adrenal gland proving nephroptosis over ectopia), with partial inferior FOV truncation at k=0. A 20.9 \u00d7 20.1 \u00d7 17.5 mm intraparenchymal right upper pole lesion demonstrates homogeneous simple fluid attenuation (9.2 \u00b1 10.3 HU pure core) and thin smooth walls \u22642 mm, meeting Bosniak v2019 Class I simple benign cyst criteria. Normal orthotopic left kidney (102.5 mm CC), zero calculi, zero hydronephrosis, and single bilateral renal arteries / pre-aortic left renal vein (nutcracker negative). Dedicated renal ultrasound can complete lower-pole right kidney visualization and corroborate the benign simple cyst without radiation.",
-      "4. MULTILEVEL LUMBAR SPONDYLOSIS: Advanced lower lumbar degenerative facet osteoarthritis (L4\u2013L5 Pathria Grade 4 with 11.0 mm central canal AP narrowing and moderate bilateral lateral recess stenosis; L3\u2013L4 Pathria Grade 3\u20134, canal 12.6 mm) without spondylolisthesis or vacuum gas; correlate clinically for low back/radicular symptoms.",
-      "5. NEGATIVE ONCOLOGIC & CARDIOPULMONARY SCREEN + BENIGN INCIDENTAL MIMICS: Clear lungs (5,391 mL, LAA%-950 1.06%, 0 pulmonary nodules \u22654 mm, benign biapical caps), no pulmonary embolism (PA:Ao 0.85, CTR 0.495), no hepatic/pancreatic/splenic/adrenal masses, no mediastinal/hilar/retroperitoneal lymphadenopathy (prominent 0.3 HU superior aortic pericardial recess mimics Station 4R node), and negative whole-skeleton metastasis screen (benign incidental right proximal humeral enchondroma 15.0 \u00d7 19.7 \u00d7 13.8 mm and T9 Schmorl's node cleanly distinguished from metastases). Normal L3 skeletal muscle density (SMRA 45.8 HU, no myosteatosis)."
+      "1. MAJOR \u2014 EXOPHYTIC SOLID LEFT RENAL CORTICAL MASS (cT1a cN0 cM0, R.E.N.A.L. 6x): Well-circumscribed, predominantly exophytic (~53\u201359%) solid cortical mass in the lateral mid-to-upper pole of the left kidney immediately inferior to the spleen (REN-05, k=77\u201391, 18.1 \u00d7 16.2 \u00d7 12.6 mm, vol ~1.94 mL). On narrow windowing (W170/L100) and tri-planar MPRs, it enhances to 101.9 \u00b1 15.2 HU\u2014~35\u201341 HU lower than immediately adjacent bright normal cortex (133\u2013155 HU)\u2014with a sharp curved internal margin/pseudocapsule refuting a benign dromedary hump, zero macroscopic fat or calcification, 7.1 mm fat clearance to the spleen, 11.3 mm clearance to renal sinus fat, single main left renal artery/vein without tumor thrombus, and completely negative nodal/distant staging in FOV (cN0 cM0). Recommend dedicated multiphasic renal MRI/CT and urologic oncology consultation (favorable low-complexity anatomy for nephron-sparing partial nephrectomy, ablation, biopsy, or active surveillance per 2021 AUA guidelines).",
+      "2. METABOLIC BONE & RIGID THORACIC SPINE (ACTIONABLE SYNERGY): Opportunistic mid-L1 vertebral trabecular attenuation measures 92.7 \u00b1 26.9 HU (~82\u201395 HU unenhanced-equivalent after ~+11 HU arterial contrast bias; Pickhardt \u2264110 HU >90% specificity osteoporosis screen positive) coexisting with classic right anterolateral Thoracic DISH spanning 6 contiguous levels (T7\u2013T12, peak 11.3 mm; Resnick criteria met). No prevalent vertebral compression fractures (C7\u2013L4 all Genant Grade 0) and no DISH chalk-stick fracture, but combined low BMD + ankylosed thoracic lever arm elevates fracture risk from minor falls. Recommend formal DXA prioritizing hip and distal radius (avoiding lumbar DISH/sclerosis artifact).",
+      "3. SYSTEMIC SUBCLINICAL ATHEROSCLEROSIS (NORMAL AORTIC CALIBER): Two-vessel coronary artery calcification involving proximal-to-mid LAD (peak 1365 HU, 102 mm\u00b3) and distal RCA (peak 839 HU; SCCT/STR mild-to-moderate), diffuse multilevel thoracic and abdominal aortic calcified atherosclerosis (peaks 1509\u20131682 HU) with completely normal aortic diameters throughout (no aneurysm/dissection), mild calcific aortic valve sclerosis (745 HU), focal celiac ostial plaque (963 HU) with mild (~41.5%) median arcuate ligament indentation, tortuous calcified non-aneurysmal splenic artery (peak 1247 HU), and mild (<30%) left renal artery ostial plaque (1359 HU). Important preoperative cardiovascular risk consideration prior to any renal surgery.",
+      "4. RIGHT KIDNEY \u2014 SEVERE NEPHROPTOSIS & BENIGN BOSNIAK I SIMPLE CYST: Severe supine right nephroptosis (REN-02: upper pole 51.2 mm below left kidney, descending past L4\u2013L5 aortic bifurcation into right iliac fossa with elongated orthotopic L2 right renal artery and orthotopic T12\u2013L1 right adrenal gland proving nephroptosis over ectopia), with partial inferior FOV truncation at k=0. A 20.9 \u00d7 20.1 \u00d7 17.5 mm intraparenchymal right upper pole lesion (REN-01) exhibits homogeneous simple fluid attenuation (9.2 \u00b1 10.3 HU pure core) and smooth thin walls \u22642 mm (Bosniak v2019 Class I benign simple cyst). Renal ultrasound or the recommended multiphasic renal MRI/CT will also complete right lower-pole screening.",
+      "5. MULTILEVEL LUMBAR SPONDYLOSIS & NEGATIVE METASTATIC / CARDIOPULMONARY STAGING: Advanced lower lumbar degenerative facet OA (L4\u2013L5 Pathria Grade 4 with 11.0 mm AP canal narrowing; L3\u2013L4 Grade 3\u20134, 12.6 mm; no listhesis). Complete chest-abdomen staging within FOV is negative for metastatic disease or acute cardiopulmonary pathology: clear lungs (5,391 mL, LAA%-950 1.06%, 0 pulmonary nodules \u22654 mm), no PE (PA:Ao 0.85, CTR 0.495), 0 hepatic/pancreatic/splenic/adrenal masses, 0 enlarged lymph nodes (0.3 HU superior pericardial recess mimics Station 4R node), and 0 osseous metastases (benign incidental right proximal humeral enchondroma 15.0 \u00d7 19.7 \u00d7 13.8 mm and T9 Schmorl's node cleanly distinguished from RCC metastases). Normal L3 muscle density (SMRA 45.8 HU)."
     ],
     "clinical_highlights": [
       {
-        "label": "Malignancy / Acute Screen",
-        "value": "Negative",
-        "subtext": "0 renal/liver/lung/bone tumors, 0 PE, 0 AAA",
+        "label": "Left Renal Mass (cT1a)",
+        "value": "18.1 \u00d7 16.2 mm",
+        "subtext": "101.9 HU solid \u2022 R.E.N.A.L. 6x \u2022 cN0 cM0",
+        "tone": "major",
+        "finding_id": "REN-05"
+      },
+      {
+        "label": "Staging (Lungs/Liver/Bone)",
+        "value": "cN0 cM0",
+        "subtext": "0 nodules, 0 mets, 0 VTT, 0 PE, 0 AAA",
         "tone": "normal"
       },
       {
@@ -117,21 +124,15 @@
         "finding_id": "THX-01"
       },
       {
-        "label": "Right Nephroptosis",
+        "label": "Right Nephroptosis & Cyst",
         "value": "51.2 mm Drop",
-        "subtext": "Orthotopic L2 RRA \u2022 Truncated at k=0",
+        "subtext": "Truncated k=0 \u2022 Upper Bosniak I cyst (9.2 HU)",
         "tone": "moderate",
         "finding_id": "REN-02"
-      },
-      {
-        "label": "Right Upper Pole Cyst",
-        "value": "20.9 \u00d7 20.1 mm",
-        "subtext": "9.2 HU pure core \u2022 Bosniak Class I",
-        "tone": "info",
-        "finding_id": "REN-01"
       }
     ],
     "top_finding_ids": [
+      "REN-05",
       "MSK-02",
       "MSK-01",
       "THX-01",
@@ -142,33 +143,33 @@
     ],
     "key_action_items": [
       {
+        "priority": "urgent",
+        "action": "Obtain dedicated multiphasic renal MRI or renal-mass CT & urologic oncology referral",
+        "rationale": "Exophytic 18.1 \u00d7 16.2 \u00d7 12.6 mm solid left lateral cortical mass (REN-05; 101.9 HU core vs 136\u2013143 HU normal cortex; R.E.N.A.L. 6x Low Complexity; cT1a cN0 cM0) must be definitively evaluated for RCC vs benign oncocytoma/lipid-poor AML and surgical/ablation/surveillance counseling per 2021 AUA guidelines. Multiphasic abdominopelvic imaging will simultaneously complete visualization of the truncated lower pole of the ptotic right kidney (REN-02).",
+        "finding_id": "REN-05"
+      },
+      {
+        "priority": "high",
+        "action": "Perform preoperative & preventive cardiovascular risk assessment (ASCVD, lipids, BP)",
+        "rationale": "Two-vessel coronary calcification (prox-to-mid LAD + distal RCA), diffuse aortic atherosclerosis, mild aortic valve sclerosis, and visceral ostial plaques confirm systemic subclinical atherosclerosis\u2014key both for long-term risk reduction and pre-procedural clearance if partial nephrectomy is pursued.",
+        "finding_id": "THX-01"
+      },
+      {
         "priority": "high",
         "action": "Order formal DXA bone densitometry (Hip + Distal Radius) & metabolic bone panel",
         "rationale": "Mid-L1 trabecular attenuation (92.7 HU enhanced; ~82\u201395 HU unenhanced-equivalent) meets Pickhardt high-specificity osteoporosis criteria; hip & forearm sites are mandatory because thoracic DISH and lumbar facet sclerosis spuriously inflate spine DXA. Fall prevention is critical given DISH chalk-stick fracture vulnerability.",
         "finding_id": "MSK-02"
       },
       {
-        "priority": "high",
-        "action": "Perform comprehensive cardiovascular risk assessment (ASCVD risk, lipids, BP, HbA1c)",
-        "rationale": "Two-vessel coronary calcification (prox-to-mid LAD + distal RCA), diffuse aortic atherosclerosis, mild aortic valve sclerosis, and visceral ostial plaques confirm systemic subclinical atherosclerosis warranting preventive risk management per SCCT/STR & ACR guidance.",
-        "finding_id": "THX-01"
-      },
-      {
         "priority": "routine",
-        "action": "Correlate right nephroptosis clinically; consider renal ultrasound for truncated lower pole",
-        "rationale": "Right kidney descends 51.2 mm below left past L4\u2013L5 and is truncated at k=0. Renal ultrasound completes lower-pole visualization without radiation, corroborates the benign 2.1 cm Bosniak I cyst (REN-01), and can assess orthostatic mobility/Doppler flow if positional flank pain is present.",
+        "action": "Correlate severe right nephroptosis & lower lumbar spondylosis clinically",
+        "rationale": "Right kidney descends 51.2 mm below left past L4\u2013L5 (truncated at k=0; benign 2.1 cm Bosniak I cyst REN-01 needs no dedicated CT follow-up). L4\u2013L5 Pathria Grade 4 facet OA narrows AP canal to 11.0 mm (MRI only if radicular/claudication symptoms).",
         "finding_id": "REN-02"
       },
       {
-        "priority": "routine",
-        "action": "Correlate L4\u2013L5 / L3\u2013L4 lumbar spondylosis clinically (MRI only if symptomatic)",
-        "rationale": "Severe Pathria Grade 4 facet OA with 11.0 mm AP canal narrowing and bilateral lateral recess encroachment at L4\u2013L5; dedicated lumbar MRI is reserved for radiculopathy or neurogenic claudication.",
-        "finding_id": "MSK-03"
-      },
-      {
         "priority": "informational",
-        "action": "Document benign mimics to prevent unnecessary oncologic workup or interventions",
-        "rationale": "Right proximal humeral enchondroma (MSK-04), T9 Schmorl's node (MSK-05), superior aortic pericardial recess (THX-07), right subclavian contrast reflux (THX-06), arterial 'zebra' spleen (ABD-06), and arterial-phase liver-spleen HU gradient (ABD-01) are all benign variants/pitfalls requiring no intervention.",
+        "action": "Do NOT over-stage benign mimics as metastatic renal cell carcinoma",
+        "rationale": "Critical oncologic staging pearl: right proximal humeral enchondroma (MSK-04), T9 Schmorl's node (MSK-05), high-riding superior aortic pericardial recess (THX-07), right upper pole Bosniak I cyst (REN-01), and arterial 'zebra' spleen (ABD-06) are all definitively benign non-metastatic findings.",
         "finding_id": "MSK-04"
       }
     ]
@@ -558,8 +559,23 @@
         0,
         125
       ],
-      "summary": "Corticomedullary-phase evaluation reveals no renal neoplasm, no urolithiasis, and no hydronephrosis. The primary urologic findings are severe supine right nephroptosis (51.2 mm descent into the right iliac fossa with an elongated orthotopic L2 right renal artery and partial inferior FOV truncation at k=0) and a benign 20.9 \u00d7 20.1 \u00d7 17.5 mm Bosniak Class I simple cyst (9.2 HU) in the right upper pole. The contralateral left kidney, bilateral orthotopic adrenal glands, collecting systems, proximal ureters, perinephric spaces, and retroperitoneal nodal stations are completely normal. Complete vascular mapping confirms single bilateral renal arteries (mild <30% left ostial calcified plaque) and a single patent pre-aortic left renal vein without nutcracker compression.",
+      "summary": "The primary urologic finding is an exophytic solid cortical mass in the lateral mid-to-upper pole of the left kidney (REN-05: 18.1 \u00d7 16.2 \u00d7 12.6 mm, ~53\u201359% exophytic, R.E.N.A.L. 6x Low Complexity, AJCC cT1a cN0 cM0 within scan FOV), demonstrating homogeneous solid enhancement (3D core 101.9 \u00b1 15.2 HU) distinctly ~35\u201341 HU lower than immediately adjacent bright normal renal cortex (133\u2013155 HU) with a sharp curved interface/pseudocapsule across all three planes (refuting a benign dromedary hump), clean 7.1 mm fat clearance to the spleen, 11.3 mm clearance to renal sinus fat, and no renal vein/IVC thrombus. On the right, there is severe supine right nephroptosis (REN-02: 51.2 mm descent into the right iliac fossa with an elongated orthotopic L2 right renal artery and partial inferior FOV truncation at k=0) and a benign 20.9 \u00d7 20.1 \u00d7 17.5 mm Bosniak Class I simple cyst (REN-01: 9.2 HU) in the right upper pole. Bilateral collecting systems, proximal ureters, orthotopic adrenal glands, and retroperitoneal nodal stations are normal, with single bilateral renal arteries (mild <30% left ostial plaque, REN-03) and a single patent pre-aortic left renal vein (REN-04).",
       "organs": [
+        {
+          "organ": "Left Kidney",
+          "status": "abnormal",
+          "summary": "Orthotopic position (T12\u2013L1 to L3\u2013L4, k=33\u2013114; 102.5 mm CC / 104.1 mm oblique) containing a 18.1 \u00d7 16.2 \u00d7 12.6 mm predominantly exophytic (~53\u201359%) solid lateral mid-upper pole cortical mass (REN-05, k=77\u201391, core 101.9 \u00b1 15.2 HU vs adjacent normal cortex 133\u2013155 HU; R.E.N.A.L. 6x, cT1a cN0 cM0; 7.1 mm splenic fat gap, 11.3 mm to sinus, no macroscopic fat/calcification/venous thrombus). Remainder of left parenchyma demonstrates crisp corticomedullary differentiation (cortex 136\u2013143 HU, normal medullary pyramids 45\u201357 HU) without cysts, stones, scarring, or hydronephrosis.",
+          "key_measurements": "102.5 mm CC; Exophytic lateral solid mass 18.1\u00d716.2\u00d712.6 mm (101.9 HU vs 140 HU cortex; R.E.N.A.L. 6x, cT1a)",
+          "slice_k": 85,
+          "coords_voxel": {
+            "i": 383,
+            "j": 318,
+            "k": 85
+          },
+          "finding_ids": [
+            "REN-05"
+          ]
+        },
         {
           "organ": "Right Kidney",
           "status": "abnormal",
@@ -575,19 +591,6 @@
             "REN-02",
             "REN-01"
           ]
-        },
-        {
-          "organ": "Left Kidney",
-          "status": "normal",
-          "summary": "Normal orthotopic position (T12\u2013L1 to L3\u2013L4, k=33\u2013114), normal size (102.5 mm CC / 104.1 mm oblique), crisp corticomedullary differentiation (cortex 119\u2013141 HU, medulla 53 HU, thickness 14.2 mm), zero masses, cysts, stones, scarring, or hydronephrosis.",
-          "key_measurements": "102.5 mm CC (104.1 mm oblique); cortex 14.2 mm; 0 masses/cysts/stones",
-          "slice_k": 76,
-          "coords_voxel": {
-            "i": 368,
-            "j": 326,
-            "k": 76
-          },
-          "finding_ids": []
         },
         {
           "organ": "Renal Vasculature & IVC",
@@ -1009,6 +1012,224 @@
     }
   ],
   "findings": [
+    {
+      "id": "REN-05",
+      "title": "Exophytic Solid Left Lateral Mid-Upper Renal Cortical Mass (cT1a, 18.1 \u00d7 16.2 \u00d7 12.6 mm; R.E.N.A.L. 6x)",
+      "category": "Solid Renal Mass / Neoplasm",
+      "organ_system": "renal_urinary",
+      "severity": "major",
+      "confidence": "High",
+      "is_top_finding": true,
+      "location": "Left kidney, lateral mid-to-upper pole cortex immediately inferior to the spleen (interpolar between upper polar line k=90 and lower polar line k=61)",
+      "coords_voxel": {
+        "i": 383,
+        "j": 318,
+        "k": 85
+      },
+      "slice_range_k": [
+        77,
+        91
+      ],
+      "bbox_axial": {
+        "i_min": 370,
+        "i_max": 394,
+        "j_min": 303,
+        "j_max": 333
+      },
+      "recommended_plane": "coronal",
+      "recommended_window": {
+        "name": "Narrow Renal Mass",
+        "wl": 100,
+        "ww": 170
+      },
+      "measurements": [
+        {
+          "label": "3D Dimensions (AP \u00d7 CC \u00d7 TR radial)",
+          "value": "18.1 \u00d7 16.2 \u00d7 12.6",
+          "unit": "mm",
+          "reference": "\u226440 mm (AJCC cT1a); Ellipsoid vol ~1.94 mL",
+          "status": "abnormal"
+        },
+        {
+          "label": "Pure 3D Mass Core Attenuation (k=82\u201389)",
+          "value": "101.9 \u00b1 15.2 (Med 102)",
+          "unit": "HU",
+          "reference": "p10\u2013p90: 82\u2013121 HU (solid enhancing)",
+          "status": "abnormal"
+        },
+        {
+          "label": "Peak Axial Mass ROI (k=85 / k=86)",
+          "value": "103.6 \u00b1 12.5 / 101.0 \u00b1 13.6",
+          "unit": "HU",
+          "reference": "~35\u201341 HU lower than adjacent normal cortex",
+          "status": "abnormal"
+        },
+        {
+          "label": "Adjacent Normal Left Renal Cortex (Sup / Inf)",
+          "value": "143.0 \u00b1 14.6 / 133\u2013155",
+          "unit": "HU",
+          "reference": "Normal medulla: 44.9\u201353.1 HU",
+          "status": "normal"
+        },
+        {
+          "label": "Macroscopic Fat (<-10 HU) / Calcification (>150 HU)",
+          "value": "Absent (0 voxels) / Absent",
+          "unit": "",
+          "reference": "Excludes classic fat-rich AML",
+          "status": "info"
+        },
+        {
+          "label": "Exophytic Fraction / Distance to Sinus Fat",
+          "value": "~53\u201359% Exophytic / 11.3 mm",
+          "unit": "",
+          "reference": "\u226550% exophytic (E=1); \u22657 mm sinus (N=1)",
+          "status": "info"
+        },
+        {
+          "label": "Perinephric Fat Clearance to Spleen (k=84)",
+          "value": "7.1",
+          "unit": "mm",
+          "reference": "Clean intervening fat (-62 to -88 HU); no invasion",
+          "status": "normal"
+        },
+        {
+          "label": "Left Renal Vein / IVC Tumor Thrombus",
+          "value": "Absent (Widely Patent)",
+          "unit": "",
+          "reference": "Single pre-aortic LRV (k=84\u201388)",
+          "status": "normal"
+        }
+      ],
+      "description": "Well-circumscribed, rounded, predominantly exophytic (~53\u201359% exophytic) solid cortical mass protruding from the lateral mid-to-upper pole of the left kidney (k=77\u201391, centered at i=383, j=318, k=85) immediately inferior to the spleen, measuring 18.1 mm AP \u00d7 16.2 mm CC \u00d7 12.6 mm transverse radial depth (ellipsoid volume ~1.94 mL; AJCC 8th ed. cT1a). On narrow windowing (W170/L100) and multiplanar reformations, the lesion demonstrates homogeneous-to-mildly heterogeneous solid soft-tissue enhancement (3D core 101.9 \u00b1 15.2 HU, median 102 HU; k=85 ROI 103.6 \u00b1 12.5 HU)\u2014distinctly ~35\u201341 HU lower than immediately adjacent normal left renal cortex (133\u2013155 HU; superior cortex 143.0 HU)\u2014with a crisp curved internal interface/pseudocapsule cleanly separating it from bright surrounding cortex on axial, coronal, and sagittal views. No macroscopic intralesional fat (0 voxels <-10 HU), no calcification, and no central necrosis. The mass remains cleanly separated from the renal sinus fat/collecting system by 11.3 mm, from the spleen by a 7.1 mm plane of clean perinephric fat (-62 to -88 HU), and shows no perinephric stranding, Gerota's fascia breach, or left renal vein/IVC tumor thrombus. Complete chest-abdomen staging within the scan FOV reveals cN0 (zero retroperitoneal, mediastinal, or hilar lymphadenopathy) and cM0 (0 pulmonary nodules \u22654 mm, 0 hepatic/adrenal masses, 0 osseous metastases).",
+      "justification": [
+        "Refutes benign dromedary hump / splenic hump pseudotumor: although anatomically situated beneath the spleen, a true dromedary hump consists of normal renal parenchyma and therefore enhances identically to adjacent normal cortex with normal corticomedullary architecture (Bhatt et al. 2007; Dyer et al. 2004). Here, quantitative 3D HU profiling proves a ~35\u201341 HU attenuation drop inside the mass (101.9 \u00b1 15.2 HU vs 143.0 \u00b1 14.6 HU superior cortex and 133\u2013155 HU inferior cortex) with an abrupt curved internal margin/pseudocapsule across all three orthogonal planes.",
+        "Proves solid enhancing neoplasm rather than simple/complex cyst or classic AML: core attenuation (101.9 HU, p10\u2013p90 82\u2013121 HU) is vastly higher than simple fluid (~9\u201310 HU) and normal unenhanced corticomedullary pyramids (~45\u201353 HU), with zero macroscopic fat voxels (<-10 HU) and zero calcification (>150 HU).",
+        "Subtle corticomedullary visibility pitfall: on wide abdominal soft-tissue windows (W350\u2013400), a ~102 HU solid mass adjacent to ~140 HU cortex spans only ~10% of the grayscale dynamic range and mimics a subtle lateral contour bulge; narrow renal windowing (W170/L100), coronal/sagittal MPRs (j=318, i=384), and HU color mapping unmask the discrete spherical nodule unequivocally.",
+        "Complete surgical and staging mapping: R.E.N.A.L. Nephrometry Score = 6x (Low Surgical Complexity: R=1 [1.8 cm \u22644 cm], E=1 [~53\u201359% \u226550% exophytic], N=1 [11.3 mm \u22657 mm from sinus], A=x [strictly lateral / mildly posterior straddling axial midline j=314.5], L=3 [interpolar between upper polar line k=90 and lower polar line k=61], non-hilar); single main left renal artery (k=89, bifurcating at 32.0 mm, REN-04) and patent pre-aortic left renal vein provide an ideal nephron-sparing partial nephrectomy roadmap."
+      ],
+      "differential_diagnosis": [
+        {
+          "condition": "Renal Cell Carcinoma (cT1a \u2014 Chromophobe, Clear Cell, or Hypervascular Papillary Subtype)",
+          "likelihood": "Primary / Must Exclude Malignancy",
+          "rationale": "Any solid enhancing non-fat-containing cortical renal mass (~102 HU) is presumed RCC until proven otherwise; homogeneous moderate enhancement slightly below peak corticomedullary cortex (~35\u201341 HU lower) is especially classic for chromophobe RCC, lower-grade/small clear cell RCC, or hypervascular papillary RCC."
+        },
+        {
+          "condition": "Benign Renal Oncocytoma",
+          "likelihood": "Moderate (Important Benign Neoplasm Mimic)",
+          "rationale": "Accounts for ~3\u20137% of solid cortical renal masses and closely mimics chromophobe/clear cell RCC on CT with well-circumscribed exophytic moderate-to-avid enhancement; cannot be reliably excluded without multiphasic MRI/MIBI or tissue diagnosis."
+        },
+        {
+          "condition": "Lipid-Poor (Fat-Invisible) Angiomyolipoma (AML)",
+          "likelihood": "Low-to-Moderate",
+          "rationale": "Approximately 5% of AMLs lack CT-detectable macroscopic fat (<-10 HU) and present as homogeneous solid cortical nodules; dedicated chemical-shift MRI can help evaluate microscopic intracellular lipid."
+        },
+        {
+          "condition": "Prominent Dromedary (Splenic) Hump Pseudotumor",
+          "likelihood": "Unlikely / Refuted by Attenuation Step",
+          "rationale": "While located inferior to the spleen, true dromedary humps match adjacent cortex enhancement identically (~135\u2013150 HU) without a discrete ~35\u201341 HU hypo-enhancing spherical interface across axial, coronal, and sagittal MPRs."
+        }
+      ],
+      "classification_or_score": {
+        "system": "R.E.N.A.L. Nephrometry Score (Kutikov & Uzzo 2009) & AJCC 8th Ed. Clinical Staging",
+        "score": "R.E.N.A.L. 6x (Low Complexity) | cT1a cN0 cM0 (Stage I in FOV)",
+        "breakdown": [
+          {
+            "component": "R (Radius / Max Diameter)",
+            "value": "18.1 mm (1.8 cm; \u22644.0 cm)",
+            "points": 1
+          },
+          {
+            "component": "E (Exophytic / Endophytic)",
+            "value": "~53\u201359% exophytic (\u226550%)",
+            "points": 1
+          },
+          {
+            "component": "N (Nearness to Sinus / Collecting System)",
+            "value": "11.3 mm shortest 3D distance (\u22657 mm)",
+            "points": 1
+          },
+          {
+            "component": "A (Anterior / Posterior / Lateral)",
+            "value": "Strictly lateral / mildly posterior (straddles axial midline j=314.5)",
+            "points": "x"
+          },
+          {
+            "component": "L (Location vs Polar Lines)",
+            "value": "Interpolar (k=77\u201390, between upper polar line k=90 & lower k=61)",
+            "points": 3
+          },
+          {
+            "component": "Clinical TNM (Within Chest-Abdomen FOV)",
+            "value": "cT1a (\u22644 cm confined) \u2022 cN0 (0 nodes \u226510 mm) \u2022 cM0 (clear lungs/liver/bones)",
+            "points": "Stage I"
+          }
+        ],
+        "interpretation": "Low-complexity (6x) organ-confined cT1a solid left renal cortical mass with clean splenic fat plane (7.1 mm) and single main LRA/LRV\u2014favorable anatomy for nephron-sparing partial nephrectomy, thermal ablation, or active surveillance per 2021 AUA guidelines."
+      },
+      "clinical_significance_and_recommendations": [
+        "Dedicated multiphasic renal-mass protocol CT (unenhanced + corticomedullary + nephrographic + excretory phases) or contrast-enhanced renal MRI is strongly recommended to quantify true enhancement delta (>20 HU above unenhanced baseline), evaluate washout/chemical-shift lipid, and confirm definitive lesion characterization.",
+        "Prompt urologic oncology referral for discussion of management options per 2021 AUA Localized Renal Mass Guidelines (Campbell et al.): given small cT1a size (1.8 cm), low R.E.N.A.L. complexity (6x), single left renal artery/vein (REN-04), and clean 7.1 mm splenic clearance, options include nephron-sparing partial nephrectomy, percutaneous thermal ablation, renal mass biopsy (to rule out benign oncocytoma/lipid-poor AML before intervention), or active surveillance depending on patient age/comorbidities.",
+        "Note single-phase caveat: because no unenhanced baseline CT phase is included in this NIfTI file, absolute enhancement gain cannot be subtracted directly; however, 101.9 HU solid core attenuation far exceeds unenhanced solid renal parenchyma (~30\u201340 HU) and confirms vivid contrast enhancement."
+      ],
+      "figures": [
+        {
+          "path": "/figures/renal/fig0_left_renal_mass_mpr.png",
+          "title": "Exophytic Solid Left Lateral Mid-Upper Renal Cortical Mass (cT1a, R.E.N.A.L. 6x)",
+          "caption": "Ultra-narrow window (W170/L100) axial (k=85), coronal (j=318), sagittal (i=384), and quantitative HU heatmap (40\u2013170 HU) demonstrating the 18.1 \u00d7 16.2 \u00d7 12.6 mm solid exophytic left cortical mass (101.9 HU core vs 133\u2013155 HU normal cortex), polar lines, 7.1 mm splenic fat clearance, and R.E.N.A.L. 6x breakdown.",
+          "plane": "mpr",
+          "slice_k": 85,
+          "window": "Narrow Renal Mass (W170/L100)",
+          "domain": "renal_urinary"
+        }
+      ],
+      "references": [
+        {
+          "citation": "Kutikov A, Uzzo RG. The R.E.N.A.L. nephrometry score: a comprehensive standardized system for quantitating renal tumor size, location and depth. J Urol. 2009;182(3):844-853.",
+          "authors": "Kutikov A, Uzzo RG",
+          "year": 2009,
+          "journal": "J Urol",
+          "doi": "10.1016/j.juro.2009.05.035",
+          "pmid": "19616235",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19616235/"
+        },
+        {
+          "citation": "Campbell SC, Clark PE, Chang SS, Karam JA, Souter L, Uzzo RG. Renal Mass and Localized Renal Cancer: Evaluation, Management, and Follow-Up: AUA Guideline: Part I. J Urol. 2021;206(2):199-208.",
+          "authors": "Campbell SC, Clark PE, Chang SS, et al.",
+          "year": 2021,
+          "journal": "J Urol",
+          "doi": "10.1097/JU.0000000000001911",
+          "pmid": "34115530",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34115530/"
+        },
+        {
+          "citation": "Bhatt S, MacLennan G, Dogra V. Renal pseudotumors. AJR Am J Roentgenol. 2007;188(5):1380-1387.",
+          "authors": "Bhatt S, MacLennan G, Dogra V",
+          "year": 2007,
+          "journal": "AJR Am J Roentgenol",
+          "doi": "10.2214/AJR.06.0920",
+          "pmid": "17470556",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17470556/"
+        },
+        {
+          "citation": "Dyer RB, Chen MY, Zagoria RJ. Classic signs in uroradiology. RadioGraphics. 2004;24(suppl_1):S247-S280.",
+          "authors": "Dyer RB, Chen MY, Zagoria RJ",
+          "year": 2004,
+          "journal": "RadioGraphics",
+          "doi": "10.1148/rg.24si045509",
+          "pmid": "15486245",
+          "url": "https://doi.org/10.1148/rg.24si045509"
+        },
+        {
+          "citation": "Herts BR, Silverman SG, Hindman NM, et al. Management of the Incidental Renal Mass on CT: A White Paper of the ACR Incidental Findings Committee. J Am Coll Radiol. 2018;15(2):264-273.",
+          "authors": "Herts BR, Silverman SG, Hindman NM, et al.",
+          "year": 2018,
+          "journal": "J Am Coll Radiol",
+          "doi": "10.1016/j.jacr.2017.04.028",
+          "pmid": "28651987",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28651987/"
+        }
+      ]
+    },
     {
       "id": "MSK-02",
       "title": "Low Vertebral Trabecular Bone Mineral Density (Opportunistic CT Osteoporosis Screen Positive at L1)",
@@ -3801,8 +4022,8 @@
         },
         {
           "path": "/figures/renal/fig4_normal_left_kidney_adrenals_retroperitoneum.png",
-          "title": "Normal Left Kidney, Bilateral Orthotopic Adrenals & Retroperitoneum",
-          "caption": "Coronal normal left kidney (102.5 mm CC), bilateral orthotopic T12\u2013L1 adrenal glands, quantitative corticomedullary ROIs, and clear retroperitoneum/ureters.",
+          "title": "Orthotopic Left Kidney Overview (Note REN-05), Bilateral Adrenals & Clear Retroperitoneum",
+          "caption": "Coronal left kidney overview (102.5 mm CC; noting subtle lateral mass REN-05 on wide window), bilateral orthotopic T12\u2013L1 adrenal glands, quantitative corticomedullary ROIs, and clear retroperitoneum/ureters.",
           "plane": "mpr",
           "slice_k": 76,
           "window": "Kidney (W350/L60)",
@@ -4238,6 +4459,15 @@
   ],
   "quantitative_summary": [
     {
+      "group": "Renal / Urologic",
+      "metric": "Left Lateral Exophytic Solid Renal Mass (REN-05)",
+      "value": "18.1 \u00d7 16.2 \u00d7 12.6 mm | 101.9 HU",
+      "reference_range": "cT1a (\u22644 cm) | R.E.N.A.L. 6x | vs 136\u2013143 HU cortex",
+      "status": "abnormal",
+      "slice_k": 85,
+      "finding_id": "REN-05"
+    },
+    {
       "group": "MSK / Spine",
       "metric": "Mid-L1 Trabecular BMD (Enhanced / Contrast-Adj)",
       "value": "92.7 HU (~82\u201395 HU equiv)",
@@ -4392,12 +4622,12 @@
     },
     {
       "group": "Renal / Urologic",
-      "metric": "Left Kidney Size & Parenchyma",
-      "value": "102.5 mm CC (104.1 mm obl) | Normal",
-      "reference_range": "0 masses / cysts / stones",
-      "status": "normal",
-      "slice_k": 76,
-      "finding_id": "REN-04"
+      "metric": "Left Kidney Size & Mass Clearance (Spleen / Sinus)",
+      "value": "102.5 mm CC | 7.1 mm / 11.3 mm",
+      "reference_range": "Clean fat planes; 0 VTT / 0 stones",
+      "status": "abnormal",
+      "slice_k": 85,
+      "finding_id": "REN-05"
     },
     {
       "group": "Renal / Urologic",
@@ -4482,6 +4712,17 @@
     }
   ],
   "figures_gallery": [
+    {
+      "path": "/figures/renal/fig0_left_renal_mass_mpr.png",
+      "title": "Exophytic Solid Left Lateral Mid-Upper Renal Cortical Mass (cT1a, R.E.N.A.L. 6x)",
+      "caption": "Ultra-narrow window (W170/L100) axial (k=85), coronal (j=318), sagittal (i=384), and quantitative HU heatmap (40\u2013170 HU) demonstrating the 18.1 \u00d7 16.2 \u00d7 12.6 mm solid exophytic left cortical mass (101.9 HU core vs 133\u2013155 HU normal cortex), polar lines, 7.1 mm splenic fat clearance, and R.E.N.A.L. 6x breakdown.",
+      "plane": "mpr",
+      "slice_k": 85,
+      "window": "Narrow Renal Mass (W170/L100)",
+      "domain": "renal_urinary",
+      "finding_id": "REN-05",
+      "finding_title": "Exophytic Solid Left Lateral Mid-Upper Renal Cortical Mass (cT1a, 18.1 \u00d7 16.2 \u00d7 12.6 mm; R.E.N.A.L. 6x)"
+    },
     {
       "path": "/figures/msk/msk_fig4_opportunistic_bmd_l1.png",
       "title": "Mid-L1 Opportunistic BMD ROI, T12\u2013L4 Profile, & L3 Muscle",
@@ -4682,8 +4923,8 @@
     },
     {
       "path": "/figures/renal/fig4_normal_left_kidney_adrenals_retroperitoneum.png",
-      "title": "Normal Left Kidney, Bilateral Orthotopic Adrenals & Retroperitoneum",
-      "caption": "Coronal normal left kidney (102.5 mm CC), bilateral orthotopic T12\u2013L1 adrenal glands, quantitative corticomedullary ROIs, and clear retroperitoneum/ureters.",
+      "title": "Orthotopic Left Kidney Overview (Note REN-05), Bilateral Adrenals & Clear Retroperitoneum",
+      "caption": "Coronal left kidney overview (102.5 mm CC; noting subtle lateral mass REN-05 on wide window), bilateral orthotopic T12\u2013L1 adrenal glands, quantitative corticomedullary ROIs, and clear retroperitoneum/ureters.",
       "plane": "mpr",
       "slice_k": 76,
       "window": "Kidney (W350/L60)",
@@ -4726,6 +4967,51 @@
     }
   ],
   "references_bibliography": [
+    {
+      "citation": "Kutikov A, Uzzo RG. The R.E.N.A.L. nephrometry score: a comprehensive standardized system for quantitating renal tumor size, location and depth. J Urol. 2009;182(3):844-853.",
+      "authors": "Kutikov A, Uzzo RG",
+      "year": 2009,
+      "journal": "J Urol",
+      "doi": "10.1016/j.juro.2009.05.035",
+      "pmid": "19616235",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19616235/"
+    },
+    {
+      "citation": "Campbell SC, Clark PE, Chang SS, Karam JA, Souter L, Uzzo RG. Renal Mass and Localized Renal Cancer: Evaluation, Management, and Follow-Up: AUA Guideline: Part I. J Urol. 2021;206(2):199-208.",
+      "authors": "Campbell SC, Clark PE, Chang SS, et al.",
+      "year": 2021,
+      "journal": "J Urol",
+      "doi": "10.1097/JU.0000000000001911",
+      "pmid": "34115530",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34115530/"
+    },
+    {
+      "citation": "Bhatt S, MacLennan G, Dogra V. Renal pseudotumors. AJR Am J Roentgenol. 2007;188(5):1380-1387.",
+      "authors": "Bhatt S, MacLennan G, Dogra V",
+      "year": 2007,
+      "journal": "AJR Am J Roentgenol",
+      "doi": "10.2214/AJR.06.0920",
+      "pmid": "17470556",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17470556/"
+    },
+    {
+      "citation": "Dyer RB, Chen MY, Zagoria RJ. Classic signs in uroradiology. RadioGraphics. 2004;24(suppl_1):S247-S280.",
+      "authors": "Dyer RB, Chen MY, Zagoria RJ",
+      "year": 2004,
+      "journal": "RadioGraphics",
+      "doi": "10.1148/rg.24si045509",
+      "pmid": "15486245",
+      "url": "https://doi.org/10.1148/rg.24si045509"
+    },
+    {
+      "citation": "Herts BR, Silverman SG, Hindman NM, et al. Management of the Incidental Renal Mass on CT: A White Paper of the ACR Incidental Findings Committee. J Am Coll Radiol. 2018;15(2):264-273.",
+      "authors": "Herts BR, Silverman SG, Hindman NM, et al.",
+      "year": 2018,
+      "journal": "J Am Coll Radiol",
+      "doi": "10.1016/j.jacr.2017.04.028",
+      "pmid": "28651987",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28651987/"
+    },
     {
       "citation": "Pickhardt PJ, Pooler BD, Lauder T, del Rio AM, Bruce RJ, Binkley N. Opportunistic screening for osteoporosis using abdominal computed tomography scans obtained for other indications. Ann Intern Med. 2013;158(8):588-595.",
       "authors": "Pickhardt PJ, Pooler BD, Lauder T, et al.",
@@ -5058,15 +5344,6 @@
       "doi": "10.1148/radiol.2019182646",
       "pmid": "31210616",
       "url": "https://pubmed.ncbi.nlm.nih.gov/31210616/"
-    },
-    {
-      "citation": "Herts BR, Silverman SG, Hindman NM, et al. Management of the Incidental Renal Mass on CT: A White Paper of the ACR Incidental Findings Committee. J Am Coll Radiol. 2018;15(2):264-273.",
-      "authors": "Herts BR, Silverman SG, Hindman NM, et al",
-      "year": null,
-      "journal": null,
-      "doi": "10.1016/j.jacr.2017.04.028",
-      "pmid": "28651987",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28651987/"
     },
     {
       "citation": "Murphey MD, Flemming DJ, Boyea SR, Bojescul JA, Sweet DE, Temple HT. Enchondroma versus chondrosarcoma in the appendicular skeleton: differentiating features. RadioGraphics. 1998;18(5):1213-1237.",
